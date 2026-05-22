@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>波币钱包需求文档</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #1f2933;
+      background: #f4f7fb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 36px 0 56px;
+    }
+
+    .hero {
+      padding: 28px 32px;
+      background: #ffffff;
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      color: #102a43;
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin-top: 30px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #d9e2ec;
+      font-size: 22px;
+    }
+
+    h3 {
+      margin-top: 22px;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 10px 0 0;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .meta div,
+    .section {
+      background: #ffffff;
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+    }
+
+    .meta div {
+      padding: 12px 14px;
+    }
+
+    .label {
+      display: block;
+      color: #627d98;
+      font-size: 13px;
+    }
+
+    .value {
+      display: block;
+      margin-top: 4px;
+      color: #102a43;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 18px;
+      padding: 24px 28px;
+    }
+
+    ul,
+    ol {
+      margin: 10px 0 0 22px;
+      padding: 0;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 14px;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #d9e2ec;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border: 1px solid #d9e2ec;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f0f4f8;
+      color: #243b53;
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      min-width: 58px;
+      padding: 2px 8px;
+      color: #0b63ce;
+      background: #e6f0ff;
+      border: 1px solid #b8d4ff;
+      border-radius: 999px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .image-block {
+      margin-top: 18px;
+      padding: 18px;
+      background: #ffffff;
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+    }
+
+    .image-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      color: #102a43;
+      font-weight: 700;
+    }
+
+    .image-title span:last-child {
+      color: #627d98;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .image-wrap {
+      overflow: auto;
+      padding: 12px;
+      background: #eef2f7;
+      border-radius: 6px;
+    }
+
+    .image-wrap img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      color: #334e68;
+      background: #fffbea;
+      border: 1px solid #f7d070;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: calc(100% - 24px);
+        padding: 18px 0 32px;
+      }
+
+      .hero,
+      .section {
+        padding: 20px;
+      }
+
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>增加波币钱包需求文档</h1>
+      <p>在现有三方钱包提现方式中新增“波币钱包”，前台会员添加提现账户时可选择该钱包，后台提现设置与会员账户添加弹窗同步支持该类型。</p>
+
+      <div class="meta">
+        <div>
+          <span class="label">需求类型</span>
+          <span class="value">提现账户类型新增</span>
+        </div>
+        <div>
+          <span class="label">新增名称</span>
+          <span class="value">波币钱包</span>
+        </div>
+        <div>
+          <span class="label">涉及端</span>
+          <span class="value">前台 / 后台</span>
+        </div>
+        <div>
+          <span class="label">图片要求</span>
+          <span class="value">原样展示，不改图</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>一、需求目标</h2>
+      <ol>
+        <li>在“收款账户”页面的“三方钱包”分类下增加“波币钱包”。</li>
+        <li>用户点击“三方钱包”的“添加”后，弹窗的钱包类型下拉列表增加“波币钱包”。</li>
+        <li>后台“提现管理 - 提现设置”中，三方钱包配置列表增加“波币钱包”。</li>
+        <li>后台会员详情或会员账户添加弹窗中，提现方式为“三方钱包”时，类型下拉列表增加“波币钱包”。</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>二、前台需求</h2>
+      <h3>2.1 收款账户列表</h3>
+      <ul>
+        <li>入口位置：收款账户页，列表中“三方钱包”一行。</li>
+        <li>现状：点击“三方钱包”右侧“添加”，弹出“添加提现账户”弹窗。</li>
+        <li>新增：弹窗内钱包类型选项增加“波币钱包”。列表页原有布局、样式、图标、颜色保持不变。</li>
+      </ul>
+
+      <h3>2.2 添加提现账户弹窗</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>字段</th>
+            <th>要求</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>提现方式</td>
+            <td>三方钱包</td>
+            <td>沿用现有逻辑。</td>
+          </tr>
+          <tr>
+            <td>类型</td>
+            <td>新增“波币钱包”</td>
+            <td>与 K豆钱包、C币钱包、万币钱包同级展示。</td>
+          </tr>
+          <tr>
+            <td>提现账号</td>
+            <td>必填</td>
+            <td>选择波币钱包后，账号输入、校验、提交流程沿用三方钱包现有规则。</td>
+          </tr>
+          <tr>
+            <td>动态验证码</td>
+            <td>必填</td>
+            <td>沿用当前新增提现账户验证流程。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>三、后台需求</h2>
+      <h3>3.1 提现设置</h3>
+      <ul>
+        <li>入口位置：财务管理 - 提现管理 - 提现设置。</li>
+        <li>在“三方钱包”大类下新增“波币钱包”提现方式。</li>
+        <li>新增项需支持现有提现方式的全部配置能力：排序、置顶、是否允许绑定、是否允许会员改删、是否支持提现、允许绑定账号数量、到账币种、单笔限额、手续费、编辑。</li>
+        <li>默认配置可参考同组三方钱包类型，最终以后台配置保存值为准。</li>
+      </ul>
+
+      <h3>3.2 会员添加提现账户</h3>
+      <ul>
+        <li>入口位置：后台会员相关页面的“添加”弹窗。</li>
+        <li>提现方式选择“三方钱包”后，类型下拉列表增加“波币钱包”。</li>
+        <li>提交后生成的会员提现账户类型显示为“波币钱包”。</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>四、数据与规则</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>项目</th>
+            <th>要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>钱包类型名称</td>
+            <td>波币钱包</td>
+          </tr>
+          <tr>
+            <td>所属大类</td>
+            <td>三方钱包</td>
+          </tr>
+          <tr>
+            <td>前台展示</td>
+            <td>在三方钱包添加弹窗的类型下拉中展示。</td>
+          </tr>
+          <tr>
+            <td>后台配置</td>
+            <td>在提现设置中可配置并可编辑。</td>
+          </tr>
+          <tr>
+            <td>启停控制</td>
+            <td>受“是否支持提现”等现有开关控制；关闭后前台不可新增或不可用于提现，按现有规则处理。</td>
+          </tr>
+          <tr>
+            <td>排序控制</td>
+            <td>支持上移、下移、置顶，排序结果影响前后台对应展示顺序。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">说明：本需求仅新增“波币钱包”类型及相关配置入口，不要求调整现有截图中的视觉设计。</div>
+    </section>
+
+    <section class="section">
+      <h2>五、验收标准</h2>
+      <ol>
+        <li>前台“收款账户 - 三方钱包 - 添加”弹窗中可以看到并选择“波币钱包”。</li>
+        <li>前台选择“波币钱包”后，可按现有流程填写提现账号并提交。</li>
+        <li>后台“提现设置”中三方钱包列表存在“波币钱包”，并可编辑相关配置。</li>
+        <li>后台会员添加提现账户弹窗中，三方钱包类型下拉存在“波币钱包”。</li>
+        <li>新增“波币钱包”不影响 K豆钱包、C币钱包、万币钱包、银行卡转账等原有提现方式。</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>六、原图展示</h2>
+      <p>以下图片按提供内容原样展示，仅作为需求标注参考，不在图片上做修改。</p>
+
+      <div class="image-block">
+        <div class="image-title">
+          <span>图 1：前台收款账户页面</span>
+          <span>新增入口参考</span>
+        </div>
+        <div class="image-wrap">
+          <img src="images/波币钱包需求文档/01-前台收款账户.jpg" alt="前台收款账户页面">
+        </div>
+      </div>
+
+      <div class="image-block">
+        <div class="image-title">
+          <span>图 2：前台添加提现账户弹窗</span>
+          <span>类型下拉新增波币钱包</span>
+        </div>
+        <div class="image-wrap">
+          <img src="images/波币钱包需求文档/02-前台添加提现账户.jpg" alt="前台添加提现账户弹窗">
+        </div>
+      </div>
+
+      <div class="image-block">
+        <div class="image-title">
+          <span>图 3：后台提现设置页面</span>
+          <span>三方钱包下新增波币钱包</span>
+        </div>
+        <div class="image-wrap">
+          <img src="images/波币钱包需求文档/03-后台提现设置.jpg" alt="后台提现设置页面">
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
